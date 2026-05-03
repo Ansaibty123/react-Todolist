@@ -1,46 +1,125 @@
-.list {
-  display: flex;
-  justify-content: space-between;
-  color: blue;
-  font-size: 25px;
-}
-.unList {
+/* ── Task list ────────────────────────────────────────── */
+.task-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  list-style-type: none;
+  gap: 10px;
+  list-style: none;
   padding: 0;
+  margin: 0;
 }
 
-li {
-  padding: 20px;
-  background-color: white;
-  border-radius: 30px;
-  line-height: 30px;
+/* ── Task item ────────────────────────────────────────── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s;
 }
+
+.task-item:hover {
+  border-color: var(--color-accent);
+  background: #263146;
+}
+
+.task-item.completed {
+  opacity: 0.55;
+}
+
+/* ── Task text ────────────────────────────────────────── */
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.task-text.line-through {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+/* ── Icon buttons ─────────────────────────────────────── */
 .btn-icon {
-  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
   border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s, transform 0.1s;
+  flex-shrink: 0;
 }
+
+.btn-icon:active {
+  transform: scale(0.9);
+}
+
+.btn-check {
+  color: var(--color-success);
+}
+
+.btn-check:hover {
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.btn-delete {
+  color: var(--color-danger);
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.check-icon,
 .delete-icon {
-  background-color: red;
-  font-size: 20px;
+  font-size: 1.35rem;
 }
-.check-icon {
-  background-color: green;
-  font-size: 20px;
+
+/* ── Clear-all button ─────────────────────────────────── */
+.btn-clear {
+  margin-top: 20px;
+  width: 100%;
+  padding: 11px;
+  background: transparent;
+  border: 1.5px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, color 0.2s;
 }
-.btn-clear{
-    background-color: red;
-    padding: 10px;
-    font-size: 20px;
-    font-weight: bold;
+
+.btn-clear:hover {
+  background: var(--color-danger);
+  color: #fff;
 }
-.line-through {
-    text-decoration: line-through;
-    color: gray;
-    opacity: 0.7;
-  }
-  
- 
-  
+
+/* ── Empty state ──────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 0 24px;
+  color: var(--color-muted);
+}
+
+.empty-icon {
+  font-size: 2.8rem;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.9rem;
+}

@@ -19,7 +19,7 @@ export const Todo = () => {
       const now = new Date();
       const formattedDate = now.toLocaleDateString();
       const formattedTime = now.toLocaleTimeString();
-      setDateTime(`${formattedDate} - ${formattedTime}`);
+      setDateTime(`${formattedDate} — ${formattedTime}`);
     }, 1000);
     return () => clearInterval(interval);
   }, []);
@@ -59,41 +59,51 @@ export const Todo = () => {
     localStorage.removeItem("list");
   };
 
-  return (
-    <>
-      <section className="form">
-        <header>
-          <h1>Todo List</h1>
-        </header>
-        <h3>{dateTime}</h3>
-        <form className="form-input" onSubmit={handleSubmit}>
-          <div className="input-div">
-            <input
-              type="text"
-              className="todo-input"
-              autoComplete="off"
-              value={inputValue.content}
-              onChange={(e) =>
-                setInputValue({ ...inputValue, content: e.target.value })
-              }
-            />
-          </div>
-          <div className="add-btn">
-            <button type="submit" className="btn">
-              Add task
-            </button>
-          </div>
-        </form>
-      </section>
+  const completed = task.filter((t) => t.checked).length;
 
-      <section>
-        <List
-          task={task}
-          handleDelete={handleDelete}
-          handleClearAll={handleClearAll}
-          handleCheck={handleCheck}
+  return (
+    <div className="app-card">
+      <header className="app-header">
+        <span className="app-header-icon">✅</span>
+        <h1>TaskFlow</h1>
+      </header>
+      <p className="app-subtitle">Stay organised. Get things done.</p>
+
+      <p className="datetime">{dateTime}</p>
+
+      <form className="add-form" onSubmit={handleSubmit}>
+        <input
+          type="text"
+          className="todo-input"
+          autoComplete="off"
+          placeholder="Add a new task…"
+          value={inputValue.content}
+          onChange={(e) =>
+            setInputValue({ ...inputValue, content: e.target.value })
+          }
         />
-      </section>
-    </>
+        <button type="submit" className="btn-add">
+          Add task
+        </button>
+      </form>
+
+      {task.length > 0 && (
+        <div className="stats-bar">
+          <span>
+            {completed} of {task.length} completed
+          </span>
+          <span className="stats-badge">
+            {task.length - completed} remaining
+          </span>
+        </div>
+      )}
+
+      <List
+        task={task}
+        handleDelete={handleDelete}
+        handleClearAll={handleClearAll}
+        handleCheck={handleCheck}
+      />
+    </div>
   );
 };
